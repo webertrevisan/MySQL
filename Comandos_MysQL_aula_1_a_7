@@ -1,0 +1,84 @@
+create database cadastro 
+default character set utf8 -- CRIAR DATABASE
+default collate utf8_general_ci;
+
+create table pessoas (           -- CRIAR TABELA NO DATABASE COM COLUNAS
+id int NOT NULL AUTO_INCREMENT,
+nome varchar(30) NOT NULL,
+nascimento date,
+sexo enum ('M','F'),
+peso decimal(5,2),
+altura decimal(3,2),
+nacionalidade varchar(20) DEFAULT 'Brasil',
+PRIMARY KEY(id)
+)DEFAULT CHARSET = utf8;
+
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)  -- INSERIR DADOS NA TABELA
+VALUES
+(DEFAULT, 'Vinsmoke Sanji', '2004-01-02', 'M', '80.5', '1.74', 'North Blue'),
+(DEFAULT, 'Ronoroa Zoro', '2004-01-02', 'M', '80.5', '1.81', 'East Blue'),
+(DEFAULT, 'Monkey D. Luffy', '2006-01-02', 'M', '80.5', '1.80', 'East Blue');
+
+SELECT * FROM pessoas;
+
+SELECT * FROM pessoas; -- VISUALIZAR TABELA COMPLETA
+
+DESC pessoas; -- DESCREVER TABLE
+DESC gafanhotos;
+
+ALTER TABLE pessoas  -- ADICIONAR COLUMN COM POSIÇÃO
+ADD COLUMN profissao varchar(10) AFTER nome; 
+
+ALTER TABLE pessoas -- ADICIONAR COLLUMN EM PRIMEIRO LUGAR
+ADD COLUMN codigo int FIRST; 
+
+ALTER TABLE pessoas  -- ADICIONAR COLUMN COM POSIÇÃO
+ADD COLUMN doidao decimal(10) AFTER id; 
+
+ALTER TABLE pessoas  -- DELETAR COLLUNM
+DROP COLUMN doidao;  
+
+ALTER TABLE pessoas  -- MODIFICAR TIPO PRIMITIVOS
+MODIFY COLUMN profissao VARCHAR(20) NOT NULL DEFAULT ''; 
+
+ALTER TABLE pessoas  -- MODIFICAR COLUNA
+CHANGE COLUMN profissao prof VARCHAR(20); 
+
+ALTER TABLE pessoas -- MODIFICAR NOME DA TABLEA
+RENAME TO gafanhotos;
+
+CREATE TABLE IF NOT EXISTS cursos (  -- IF NOT EXISTS(SÓ CRIA TABELA SE ELA NÃO EXISTIR E IF EXISTS(SÓ DELETE ALGO SE ELE EXISTIR)
+nome varchar(30) NOT NULL UNIQUE,				   -- UNIQUE NAO VAI DEIXAR COLOCAR DOIS CURSOS COM O MESMO NOME
+descricao text,                                    --
+carga int UNSIGNED, -- (UNSIGNED)NAO VAI DEIXAR CARGA NEGATIVA
+totaulas int UNSIGNED, 
+ano year DEFAULT '2025'
+) DEFAULT CHARSET = utf8;
+
+CREATE TABLE IF NOT EXISTS gafanhotos(teste int); -- TESTE TENTANDO CRIAR TABELA NO IF NOT EXISTS
+
+DESC cursos;
+
+ALTER TABLE cursos
+ADD COLUMN idcurso int FIRST; -- ADD COLUNA DE ID NA PRIMEIRA POSIÇÃO 
+
+ALTER TABLE cursos   -- ADD PRIMARY KEY PARA O IDCURSO
+ADD PRIMARY KEY (idcurso);
+
+CREATE TABLE IF NOT EXISTS teste(
+id int NOT NULL AUTO_INCREMENT,
+nome varchar(20),
+idade int,                            -- CRIANDO TABELA TESTE COM PRIMARY KEY E NOT NULL COM AUTO INCREMENTE!
+PRIMARY KEY (id)
+)DEFAULT CHARSET = utf8;
+
+SELECT * FROM teste;
+
+INSERT INTO teste VALUE          -- INSERINDO DADOS NA TABELA TESTE
+(DEFAULT, 'Naruto', '20');
+
+DROP TABLE teste; -- APAGAR A TABELA TESTE
+
+DROP TABLE IF EXISTS teste; -- APAGAR UMA TABELA EXISTENTE
+
