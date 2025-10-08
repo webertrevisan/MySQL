@@ -1,0 +1,46 @@
+/* ============================================================
+   CURSO MYSQL #08 - Gerenciando Cópias de Segurança (Backup)
+   - Aula sobre como visualizar o banco e as tabelas existentes
+   - Ver estrutura (DESCRIBE)
+   - Como exportar o banco de dados (backup)
+   - Como restaurar o banco de dados (import)
+   - Comando para deletar o banco de dados
+============================================================ */
+
+-- Seleciona o banco de dados principal usado no curso
+USE cadastro;
+
+-- Visualiza todos os registros da tabela cursos
+SELECT * FROM cursos;
+
+-- Mostra a estrutura da tabela cursos (colunas, tipos e chaves)
+DESCRIBE cursos;
+
+-- Visualiza os registros da tabela gafanhotos
+SELECT * FROM gafanhotos;
+
+-- Mostra a estrutura da tabela gafanhotos
+DESCRIBE gafanhotos;
+
+-- Lista todas as tabelas existentes dentro do banco atual
+SHOW TABLES;
+
+-- ============================================================
+-- COMANDO PARA DELETAR O BANCO DE DADOS
+-- ============================================================
+
+DROP DATABASE cadastro;
+
+-- ============================================================
+-- DICA DO PROFESSOR (Workbench):
+-- Para criar um backup (exportar):
+-- 1️⃣ Vá em: Server > Data Export
+-- 2️⃣ Selecione o banco (ex: cadastro)
+-- 3️⃣ Marque a opção: "Include Create Schema"
+-- 4️⃣ Escolha o local de exportação
+-- 5️⃣ Clique em "Start Export"
+============================================================
+
+/* Link da Aula:
+   https://www.youtube.com/watch?v=w6OYS_M7hTM&list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r&index=10
+*/

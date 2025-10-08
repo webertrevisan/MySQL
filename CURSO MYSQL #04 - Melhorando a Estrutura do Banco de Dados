@@ -1,0 +1,30 @@
+/* ============================================================
+   CURSO MYSQL #04 - Melhorando a Estrutura do Banco de Dados
+   - Adicionar novas colunas em posições específicas
+   - Modificar tipo de dados e valores padrão
+   - Renomear colunas e tabelas
+   - Excluir colunas
+============================================================ */
+
+ALTER TABLE pessoas 
+ADD COLUMN profissao VARCHAR(10) AFTER nome;
+
+ALTER TABLE pessoas 
+ADD COLUMN codigo INT FIRST;
+
+ALTER TABLE pessoas 
+ADD COLUMN doidao DECIMAL(10) AFTER id;
+
+ALTER TABLE pessoas 
+DROP COLUMN doidao;
+
+ALTER TABLE pessoas 
+MODIFY COLUMN profissao VARCHAR(20) NOT NULL DEFAULT '';
+
+ALTER TABLE pessoas 
+CHANGE COLUMN profissao prof VARCHAR(20);
+
+ALTER TABLE pessoas 
+RENAME TO gafanhotos;
+
+DESC gafanhotos;

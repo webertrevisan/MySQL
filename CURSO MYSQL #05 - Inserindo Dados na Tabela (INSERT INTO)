@@ -1,0 +1,16 @@
+/* ============================================================
+   CURSO MYSQL #05 - Inserindo Dados na Tabela (INSERT INTO)
+   - Inserir registros na tabela "pessoas"
+   - Visualizar dados com SELECT
+============================================================ */
+
+USE cadastro;
+
+INSERT INTO pessoas
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+VALUES
+(DEFAULT, 'Vinsmoke Sanji', '2004-01-02', 'M', '80.5', '1.74', 'North Blue'),
+(DEFAULT, 'Ronoroa Zoro', '2004-01-02', 'M', '80.5', '1.81', 'East Blue'),
+(DEFAULT, 'Monkey D. Luffy', '2006-01-02', 'M', '80.5', '1.80', 'East Blue');
+
+SELECT * FROM pessoas;

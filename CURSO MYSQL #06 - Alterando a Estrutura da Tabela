@@ -1,0 +1,26 @@
+/* ============================================================
+   CURSO MYSQL #06 - Alterando a Estrutura da Tabela
+   (ALTER TABLE e DROP TABLE)
+   - Criar tabela "cursos" com restrições
+   - Adicionar coluna de ID e chave primária
+   - Usar IF NOT EXISTS
+============================================================ */
+
+CREATE TABLE IF NOT EXISTS cursos (
+    nome VARCHAR(30) NOT NULL UNIQUE,     -- UNIQUE: não permite nomes duplicados
+    descricao TEXT,
+    carga INT UNSIGNED,                   -- UNSIGNED: não permite valores negativos
+    totaulas INT UNSIGNED,
+    ano YEAR DEFAULT '2025'
+) DEFAULT CHARSET = utf8;
+
+DESC cursos;
+
+ALTER TABLE cursos
+ADD COLUMN idcurso INT FIRST;
+
+ALTER TABLE cursos
+ADD PRIMARY KEY (idcurso);
+
+-- Teste rápido de criação com IF NOT EXISTS
+CREATE TABLE IF NOT EXISTS gafanhotos(teste INT);

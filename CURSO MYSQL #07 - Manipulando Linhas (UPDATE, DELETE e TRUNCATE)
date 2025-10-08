@@ -1,0 +1,86 @@
+/* ============================================================
+   CURSO MYSQL #07 - Manipulando Linhas (UPDATE, DELETE e TRUNCATE)
+   - Entendendo registros (linhas) e campos (colunas)
+   - Inserindo dados para testes
+   - Atualizando registros com UPDATE
+   - Excluindo registros com DELETE
+   - Limpando a tabela com TRUNCATE
+============================================================ */
+
+-- Criação da tabela "cursos"
+CREATE TABLE IF NOT EXISTS cursos (
+    id INT NOT NULL AUTO_INCREMENT,       -- Identificador único automático
+    nome VARCHAR(30) NOT NULL UNIQUE,     -- UNIQUE: impede duplicidade de nomes
+    descricao TEXT,
+    carga INT UNSIGNED,                   -- UNSIGNED: não permite valores negativos
+    totaulas INT UNSIGNED,
+    ano YEAR DEFAULT '2025',
+    PRIMARY KEY (id)
+) DEFAULT CHARSET = utf8;
+
+-- Inserção dos dados iniciais
+INSERT INTO cursos (nome, descricao, carga, totaulas, ano) VALUES
+('HTML4', 'Curso de HTML5', 40, 37, 2014),
+('Algoritimos', 'Lógica de Programação', 20, 15, 2014),
+('Photoshop', 'Dicas de Photoshop CC', 10, 8, 2014),
+('PGP', 'Curso de PHP para iniciantes', 40, 20, 2010),
+('Jarva', 'Introdução à Linguagem Java', 10, 29, 2000),
+('MySQL', 'Banco de Dados MySQL', 30, 15, 2016),
+('Word', 'Curso Completo de Word', 40, 30, 2016),
+('Sapateado', 'Danças Rítmicas', 40, 30, 2018),
+('Cozinha Árabe', 'Aprenda a fazer Kibe', 40, 30, 2018),
+('Youtuber', 'Gerar polêmica e ganhar inscritos', 5, 2, 2018);
+
+-- Consulta para verificar os dados
+SELECT * FROM cursos;
+
+-- ============================================================
+-- UPDATE: modificar dados existentes
+-- ============================================================
+
+-- Corrige o nome do curso de HTML4 para HTML5
+UPDATE cursos
+SET nome = 'HTML5'
+WHERE id = 1;
+
+-- Altera o curso de PHP (PGP) e o ano correspondente
+UPDATE cursos
+SET nome = 'PHP', ano = 2015
+WHERE id = 4;
+
+-- Corrige erro de digitação (Jarva -> Java)
+UPDATE cursos
+SET nome = 'Java', carga = 40, ano = 2015
+WHERE id = 5
+LIMIT 1;
+
+-- Atualiza registros com ano 2050 (exemplo didático)
+UPDATE cursos
+SET ano = 2058, carga = 0
+WHERE ano = 2050
+LIMIT 1;
+
+-- Ativar/Desativar o modo de segurança do MySQL
+-- (impede UPDATE/DELETE sem WHERE)
+SET SQL_SAFE_UPDATES = 1; -- 0 desativa o modo seguro / 1 ativa novamente
+
+-- Conferir resultados
+SELECT * FROM cursos;
+
+-- ============================================================
+-- DELETE: apagar registros específicos
+-- ============================================================
+
+-- Excluir uma linha específica (id = 8)
+DELETE FROM cursos
+WHERE id = 8;
+
+-- Excluir todas as linhas com ano 2050
+DELETE FROM cursos
+WHERE ano = 2050;
+
+-- ============================================================
+-- TRUNCATE: apagar todos os registros da tabela
+-- ============================================================
+
+TRUNCATE TABLE cursos;
