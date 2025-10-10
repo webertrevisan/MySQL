@@ -1,0 +1,96 @@
+-- Curso MySQL #13 - SELECT (Parte 3) --
+
+use cadastro;
+
+SELECT DISTINCT carga
+FROM cursos 
+ORDER BY carga;
+
+SELECT carga FROM cursos
+GROUP BY carga;
+
+SELECT carga, count(nome) FROM cursos
+GROUP BY carga;
+
+SELECT * FROM cursos;
+
+SELECT totaulas AS hora_aulas,
+COUNT(*) AS total_aulas
+FROM cursos
+GROUP BY totaulas
+ORDER BY totaulas;
+
+SELECT * FROM cursos
+WHERE totaulas ='30';
+
+SELECT * FROM cursos
+WHERE totaulas ='12';
+
+SELECT * FROM cursos
+WHERE totaulas = '30';
+
+SELECT carga, count(*) FROM cursos
+WHERE totaulas = '30'
+GROUP BY carga;
+
+SELECT * FROM cursos
+WHERE totaulas = '30';
+
+SELECT carga, COUNT(nome) FROM cursos
+GROUP BY carga
+HAVING COUNT(nome) > 3; 
+
+SELECT ano, COUNT(*) FROM cursos
+GROUP BY ano
+HAVING COUNT(ANO) >= '5'
+ORDER BY COUNT(*) DESC;
+
+SELECT ano, COUNT(*) FROM cursos
+GROUP BY ano
+HAVING ano > '2013'
+ORDER BY COUNT(*) DESC;
+
+SELECT ano, COUNT(*) FROM cursos
+WHERE totaulas > '30'
+GROUP BY ano
+HAVING ano > '2013'
+ORDER BY COUNT(*) DESC;
+
+SELECT AVG(carga) FROM cursos;
+
+SELECT carga, count(CARGA) FROM cursos
+WHERE ano > 2015
+AND carga > (SELECT AVG(carga) FROM cursos)
+GROUP BY carga;
+
+-- Exercicio 1 LISTA DAS PROFISSÕES DOS GAFANHOTOS E QUANTIDADES--
+SELECT * FROM gafanhotos;
+
+SELECT profissao, count(profissao) FROM gafanhotos
+GROUP BY profissao;
+
+-- Exercicio 2 QUANTOS HOMENS E QUANTAS MULHERES NASCERAM APÓS 2005-01-01 --
+SELECT * FROM gafanhotos
+WHERE NASCIMENTO > '2005-01-01';
+
+SELECT sexo, count(nascimento) FROM gafanhotos
+WHERE NASCIMENTO > '2005-01-01'
+GROUP BY sexo;
+
+-- Exercicio 3 LISTA DE GAFANHOTOS QUE NASCERAM FORA DO BRASIL MONSTRANDO PAIS DE ORIGEM E TOTAL DE PESSOAS NASCIDAS LÁ MONSTRANDO SÓ PAISES COM MAIS DE 3 --
+SELECT nacionalidade, count(*) 
+FROM gafanhotos
+WHERE nacionalidade != 'brasil'
+GROUP BY nacionalidade
+HAVING count(*) > 3;
+
+-- Exercicio 4 LISTA AGRUPADA PELA ALTURA DOS GAFANHOTOS MOSTRANDO QUANTOS PESAM MAIS DE 100KG E QUE ESTÃO ACIMA DA MÉDIA DE ALTURA DE TODOS OS CADASTRADOS--
+SELECT altura, count(*)
+FROM gafanhotos
+WHERE peso > '100'
+GROUP BY altura
+HAVING altura > (SELECT AVG(altura) from gafanhotos)
+ORDER BY altura DESC;
+
+
+

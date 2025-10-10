@@ -1,0 +1,136 @@
+/* ============================================================
+   CURSO MYSQL #12 - SELECT (Parte 2)
+   - Aprofundando o uso de filtros e funções de agregação
+   - Comandos: LIKE, DISTINCT, COUNT, MAX, MIN, SUM, AVG
+   - Exercícios práticos com a tabela gafanhotos e cursos
+============================================================ */
+
+USE cadastro;
+
+/* ============================================================
+   CONSULTAS BÁSICAS COM LIKE E ORDER BY
+============================================================ */
+
+SELECT * FROM cursos
+WHERE nome LIKE '%A%';  -- Nomes que contêm a letra A
+
+SELECT * FROM cursos
+WHERE nome NOT LIKE '%A%';  -- Nomes que não contêm a letra A
+
+UPDATE cursos 
+SET nome = 'PáOO' 
+WHERE idcurso = 9;
+
+SELECT * FROM gafanhotos
+WHERE nome LIKE '_silva%';  -- Segundo caractere é “S”, exemplo: “aSilva”
+
+UPDATE cursos 
+SET nome = 'Photoshop5' 
+WHERE idcurso = 3;
+
+SELECT * FROM cursos
+ORDER BY nome;
+
+SELECT DISTINCT nacionalidade 
+FROM gafanhotos
+ORDER BY nacionalidade;
+
+SELECT carga 
+FROM cursos
+ORDER BY carga;
+
+SELECT COUNT(*) 
+FROM cursos 
+WHERE carga > 40;
+
+SELECT COUNT(nome) 
+FROM cursos;
+
+SELECT MAX(carga) 
+FROM cursos;
+
+SELECT * 
+FROM cursos 
+WHERE ano = 2016;
+
+SELECT MAX(totaulas) 
+FROM cursos 
+WHERE ano = 2016;
+
+SELECT nome, MIN(totaulas) 
+FROM cursos 
+WHERE ano = 2016;
+
+SELECT SUM(totaulas) 
+FROM cursos 
+WHERE ano = 2016;
+
+SELECT AVG(totaulas) 
+FROM cursos 
+WHERE ano = 2016;
+
+/* ============================================================
+   EXERCÍCIOS PRÁTICOS
+============================================================ */
+
+-- Exercicio 1: LISTA DE CADASTROS FEMININOS
+SELECT COUNT(*) AS total_feminino 
+FROM gafanhotos
+WHERE sexo = 'F';
+
+-- Exercicio 2: NASCIDOS ENTRE 1/JAN/2000 e 31/DEZ/2015
+SELECT * 
+FROM gafanhotos
+WHERE nascimento BETWEEN '2000-01-01' AND '2015-12-31';
+
+-- Exercicio 3: TODOS OS HOMENS PROGRAMADORES
+SELECT * 
+FROM gafanhotos
+WHERE profissao = 'programador'
+  AND sexo = 'M';
+
+-- Exercicio 4: TODAS AS MULHERES BRASILEIRAS COM NOME INICIANDO EM 'J'
+SELECT * 
+FROM gafanhotos 
+WHERE sexo = 'F'
+  AND nacionalidade = 'Brasil'
+  AND nome LIKE 'J%';
+
+-- Exercicio 5: HOMENS COM “SILVA”, BRASILEIROS E PESO < 100 KG
+SELECT * 
+FROM gafanhotos 
+WHERE sexo = 'M'
+  AND nacionalidade = 'Brasil'
+  AND peso < 100
+  AND nome LIKE '%Silva%';
+
+-- Exercicio 6: MAIOR ALTURA ENTRE HOMENS QUE MORAM NO BRASIL
+SELECT MAX(altura) AS maior_altura
+FROM gafanhotos 
+WHERE sexo = 'M'
+  AND nacionalidade = 'Brasil';
+
+-- Exercicio 7: MÉDIA DE PESO ENTRE TODOS CADASTRADOS
+SELECT AVG(peso) AS media_peso
+FROM gafanhotos;
+
+-- Exercicio 8: MENOR PESO ENTRE MULHERES NASCIDAS FORA DO BRASIL (1990–2000)
+SELECT nome AS Nome,
+       nascimento AS Nascimento,
+       MIN(peso) AS menor_peso
+FROM gafanhotos
+WHERE nacionalidade != 'Brasil'
+  AND sexo = 'F' 
+  AND nascimento BETWEEN '1990-01-01' AND '2000-12-31'
+LIMIT 1;
+
+-- Exercicio 9: QUANTAS MULHERES TÊM MAIS DE 1.90M DE ALTURA
+SELECT COUNT(*) AS mulheres_altas
+FROM gafanhotos
+WHERE sexo = 'F'
+  AND altura > 1.90;
+
+/* ============================================================
+   Link da Aula:
+  https://www.youtube.com/watch?v=q4hPo83-Buo&list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r&index=15
+============================================================ */
