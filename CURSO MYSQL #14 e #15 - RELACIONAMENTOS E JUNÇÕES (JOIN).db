@@ -1,0 +1,80 @@
+/* ============================================================
+   CURSO MYSQL #14 e #15 - RELACIONAMENTOS E JUNÇÕES (JOIN)
+   Professor: Gustavo Guanabara
+   Playlist:https://www.youtube.com/watch?v=jx2ne8iZMOA&list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r&index=18
+   Aulas:
+     #14 → https://www.youtube.com/watch?v=wQj3TRe9WCY
+     #15 → https://www.youtube.com/watch?v=8V06cUjrJhM
+============================================================ */
+
+/* ============================================================
+   VISUALIZANDO A TABELA DE GAFANHOTOS
+============================================================ */
+SELECT * FROM gafanhotos;
+DESC gafanhotos;
+
+
+/* ============================================================
+   ADICIONANDO UM CAMPO PARA RELACIONAR COM A TABELA DE CURSOS
+   (chave estrangeira)
+============================================================ */
+ALTER TABLE gafanhotos
+ADD COLUMN cursopreferido INT;
+
+
+/* Criando a chave estrangeira */
+ALTER TABLE gafanhotos
+ADD FOREIGN KEY (cursopreferido)
+  REFERENCES cursos(idcurso);
+
+
+/* Conferindo as tabelas */
+SELECT * FROM gafanhotos;
+SELECT * FROM cursos;
+
+
+/* ============================================================
+   ATUALIZANDO UM GAFANHOTO COM SEU CURSO PREFERIDO
+============================================================ */
+UPDATE gafanhotos
+SET cursopreferido = 6
+WHERE id = 1;
+
+
+/* ============================================================
+   DELETANDO UM CURSO (cuidado! pode quebrar a FK se houver vínculo)
+============================================================ */
+DELETE FROM cursos
+WHERE idcurso = 28;
+
+
+/* ============================================================
+   CONSULTAS BÁSICAS
+============================================================ */
+SELECT nome, cursopreferido FROM gafanhotos;
+SELECT nome, ano FROM cursos;
+
+
+/* ============================================================
+   INNER JOIN
+   Mostra apenas registros com correspondência entre as tabelas
+============================================================ */
+SELECT g.nome AS nome_gafanhoto,
+       c.nome AS nome_curso,
+       c.ano AS ano_curso
+FROM gafanhotos AS g
+INNER JOIN cursos AS c
+  ON c.idcurso = g.cursopreferido
+ORDER BY g.nome;
+
+
+/* ============================================================
+   RIGHT OUTER JOIN
+   Mostra todos os cursos, mesmo que ninguém tenha escolhido
+============================================================ */
+SELECT g.nome AS nome_gafanhoto,
+       c.nome AS nome_curso,
+       c.ano AS ano_curso
+FROM gafanhotos AS g
+RIGHT OUTER JOIN cursos AS c
+  ON c.idcurso = g.cursopreferido;
