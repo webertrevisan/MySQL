@@ -4,7 +4,7 @@
    - Modificar tipo de dados e valores padrão
    - Renomear colunas e tabelas
    - Excluir colunas
-============================================================ */
+=========================================================== */
 
 ALTER TABLE pessoas 
 ADD COLUMN profissao VARCHAR(10) AFTER nome;

@@ -4,7 +4,7 @@
    - Criar tabela "cursos" com restrições
    - Adicionar coluna de ID e chave primária
    - Usar IF NOT EXISTS
-============================================================ */
+=========================================================== */
 
 CREATE TABLE IF NOT EXISTS cursos (
     nome VARCHAR(30) NOT NULL UNIQUE,     -- UNIQUE: não permite nomes duplicados

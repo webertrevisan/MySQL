@@ -2,7 +2,7 @@
    CURSO MYSQL #05 - Inserindo Dados na Tabela (INSERT INTO)
    - Inserir registros na tabela "pessoas"
    - Visualizar dados com SELECT
-============================================================ */
+=========================================================== */
 
 USE cadastro;
 

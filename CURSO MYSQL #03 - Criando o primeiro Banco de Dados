@@ -3,7 +3,7 @@
    - Criar o banco de dados "cadastro"
    - Criar a tabela "pessoas" com colunas e chave primária
    - Visualizar estrutura da tabela
-============================================================ */
+=========================================================== */
 
 CREATE DATABASE cadastro 
 DEFAULT CHARACTER SET utf8

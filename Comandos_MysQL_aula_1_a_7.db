@@ -2,7 +2,7 @@ create database cadastro
 default character set utf8 -- CRIAR DATABASE
 default collate utf8_general_ci;
 
-create table pessoas (           -- CRIAR TABELA NO DATABASE COM COLUNAS
+create table pessoas (           -- CRIAR TABELA NO DATABASE COM COLUNAS --
 id int NOT NULL AUTO_INCREMENT,
 nome varchar(30) NOT NULL,
 nascimento date,

@@ -5,7 +5,7 @@
    - Atualizando registros com UPDATE
    - Excluindo registros com DELETE
    - Limpando a tabela com TRUNCATE
-============================================================ */
+=========================================================== */
 
 -- Criação da tabela "cursos"
 CREATE TABLE IF NOT EXISTS cursos (

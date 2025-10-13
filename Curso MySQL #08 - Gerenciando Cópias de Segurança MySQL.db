@@ -5,7 +5,7 @@
    - Como exportar o banco de dados (backup)
    - Como restaurar o banco de dados (import)
    - Comando para deletar o banco de dados
-============================================================ */
+=========================================================== */
 
 -- Seleciona o banco de dados principal usado no curso
 USE cadastro;
